@@ -1,0 +1,126 @@
+// A premium discussion seen from outside: the opening lines (already cut on
+// the server) fade out into the box. Colours come from Flarum's custom
+// properties, so the default theme, dark mode, a coloured header and
+// link-recolouring themes all keep their contrast. The `html:not(#x-tz)`
+// prefix beats themes that recolour every link (Bespoke's 0,3,1 rule).
+
+// The admin picks 2–5 lines. The limit sits on the excerpt's paragraph, not the
+// post body, so a theme that pads the body into a card (Bespoke) keeps every
+// line. 1lh is the paragraph's own line height (Warren's differs from core's
+// 1.7); browsers without lh use the 1.7em line before it. Only the last line fades.
+.PremiumTeaserPost .Post-body > p:first-child {
+  max-height: calc(var(--teaser-lines, 3) * 1.7em);
+  max-height: calc(var(--teaser-lines, 3) * 1lh);
+  margin-bottom: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.7em), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 1.7em), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1lh), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 1lh), transparent);
+}
+.PremiumTeaserPost--2 { --teaser-lines: 2; }
+.PremiumTeaserPost--4 { --teaser-lines: 4; }
+.PremiumTeaserPost--5 { --teaser-lines: 5; }
+
+.PremiumTeaser {
+  margin: 14px 0 6px;
+  padding: 22px 24px 24px;
+  border: 1px solid var(--control-bg);
+  border-radius: var(--border-radius, 8px);
+  background: var(--body-bg);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  text-align: center;
+  color: var(--text-color);
+
+  .PremiumTeaser-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 8px;
+    border-radius: 50%;
+    background: var(--control-bg);
+    color: var(--primary-color);
+    font-size: 17px;
+  }
+
+  h3.PremiumTeaser-heading {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text-color);
+    overflow-wrap: anywhere;
+  }
+
+  .PremiumTeaser-message {
+    max-width: 36em;
+    margin: 0 auto 14px;
+    color: var(--muted-color);
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  .PremiumTeaser-bullets {
+    display: inline-block;
+    max-width: 100%;
+    margin: 0 auto 16px;
+    padding: 0;
+    list-style: none;
+    text-align: start;
+
+    li {
+      display: flex;
+      gap: 9px;
+      align-items: baseline;
+      margin: 6px 0;
+      color: var(--text-color);
+      overflow-wrap: anywhere;
+    }
+
+    .fa-check {
+      flex: none;
+      color: var(--primary-color);
+    }
+
+    span {
+      min-width: 0;
+    }
+  }
+
+  .PremiumTeaser-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+// The button keeps the theme's own primary-button colours (measured readable in
+// default, Bespoke and Warren, light and dark); only its size is ours.
+.PremiumTeaser .PremiumTeaser-button {
+  max-width: 100%;
+  white-space: normal;
+  text-decoration: none;
+}
+
+// The text colour, not the link colour: a theme's primary colour on a dark
+// page measured 2.7:1. Underlined so it still reads as a link.
+html:not(#x-tz) .PremiumTeaser .PremiumTeaser-signUp {
+  color: var(--text-color);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .PremiumTeaser {
+    padding: 18px 16px 20px;
+
+    .PremiumTeaser-button {
+      width: 100%;
+    }
+  }
+}
